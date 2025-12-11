@@ -14,7 +14,8 @@ class Appointment extends Model
         'date',
         'time',
         'reason',
-        'status'
+        'status',
+        'descripcion',
     ];
 
     protected $casts = [

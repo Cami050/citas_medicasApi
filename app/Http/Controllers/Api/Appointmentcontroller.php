@@ -16,19 +16,23 @@ class AppointmentController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'patient_name' => 'required|string',
-            'doctor_name' => 'required|string',
-            'date' => 'required|date',
-            'time' => 'required|string',
-            'reason' => 'nullable|string',
-            'status' => ['required', Rule::in(['pendiente', 'realizada', 'cancelada'])]
+        // Validation
+        // dd($request->all());
+        $validatedData = $request->validate([
+            'patient_name' => 'required|string|max:255',
+            'doctor_name' => 'required|string|max:255',
+            'date'  => 'required|date_format:Y-m-d|after_or_equal:today',
+            'time' => 'required|date_format:H:i',
+            'reason' => 'required|string|max:255',
+            'status' => 'required|string|max:50',
+            'descripcion' => 'required|string|max:255',
         ]);
 
-        $appointment = Appointment::create($request->all());
+        // Create appointment
+        $appointment = Appointment::create($validatedData);
 
         return response()->json([
-            'message' => 'Cita creada correctamente',
+            'message' => 'Appointment created successfully',
             'data' => $appointment
         ], 201);
     }
@@ -58,7 +62,8 @@ class AppointmentController extends Controller
             'date' => 'sometimes|required|date',
             'time' => 'sometimes|required|string',
             'reason' => 'nullable|string',
-            'status' => ['sometimes', 'required', Rule::in(['pendiente', 'realizada', 'cancelada'])]
+            'status' => ['sometimes', 'required', Rule::in(['pendiente', 'realizada', 'cancelada'])],
+            'descripcion' => 'sometimes|required|string',
         ]);
 
         $appointment->update($request->all());

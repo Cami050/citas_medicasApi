@@ -21,6 +21,7 @@ class CreateAppointmentsTable extends Migration
             $table->string('time');
             $table->text('reason')->nullable();
             $table->enum('status', ['pendiente', 'realizada', 'cancelada'])->default('pendiente');
+            $table->string('descripcion');
             $table->timestamps();
         });
     }
